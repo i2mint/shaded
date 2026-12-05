@@ -97,3 +97,17 @@ def test_general_projection_learner():
     gpl.fit(X=X, ortho=False)
 
     # print(gpl.scalings)
+
+
+def test_readme_chain_output_shape():
+    """The README chain (PCA 3 then LDA 2 on iris) yields 4 columns, not 3 + 2.
+
+    The stacked directions are orthonormalised, so the output cannot have more
+    columns than the input has features.
+    """
+    chain = (
+        {"type": "pca", "args": {"n_components": 3}},
+        {"type": "lda", "args": {"n_components": 2}},
+    )
+    projected = GeneralProjectionLearner(chain=chain).fit_transform(X, y)
+    assert projected.shape == (len(X), X.shape[1])
