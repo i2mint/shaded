@@ -75,8 +75,10 @@ chain = (
 )
 gpl = GeneralProjectionLearner(chain=chain)
 X_proj = gpl.fit_transform(X, y)
-print(X_proj.shape)  # (n_samples, 5)
+print(X_proj.shape)  # (150, 4) on iris
 ```
+
+Each step is learned on the residue of the previous one and the stacked directions are orthonormalised, so the output has at most as many columns as the input has features (4 for iris), even though the chain asks for 3 + 2 = 5 components.
 
 ### Band Projection Matrix
 

@@ -179,9 +179,10 @@
 </span><span id="line-6"><span class="p">)</span>
 </span><span id="line-7"><span class="n">gpl</span> <span class="o">=</span> <span class="n">GeneralProjectionLearner</span><span class="p">(</span><span class="n">chain</span><span class="o">=</span><span class="n">chain</span><span class="p">)</span>
 </span><span id="line-8"><span class="n">X_proj</span> <span class="o">=</span> <span class="n">gpl</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-</span><span id="line-9"><span class="nb">print</span><span class="p">(</span><span class="n">X_proj</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (n_samples, 5)</span>
+</span><span id="line-9"><span class="nb">print</span><span class="p">(</span><span class="n">X_proj</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># (150, 4) on iris</span>
 </span></code></pre></div>
 </div>
+<p>Each step is learned on the residue of the previous one and the stacked directions are orthonormalised, so the output has at most as many columns as the input has features (4 for iris), even though the chain asks for 3 + 2 = 5 components.</p>
 </section>
 <section id="band-projection-matrix">
 <h3>Band Projection Matrix<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#band-projection-matrix" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#band-projection-matrix'">¶</a></h3>
@@ -224,7 +225,7 @@
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-11-22 22:32 UTC from <a href="https://github.com/i2mint/shaded/commit/9337689d84acea498b5258697bf1edb49d0dd895">9337689</a> (master) · shaded 0.1.5 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-05 23:02 UTC from <a href="https://github.com/i2mint/shaded/commit/9ce849377fccadac64adefd28ade027b9cb99baa">9ce8493</a> (master) · shaded 0.1.5 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>

@@ -1,4 +1,4 @@
-> built 2026-11-22 22:32 UTC from 9337689 (master) · shaded 0.1.5. Details: build_info.json
+> built 2026-12-05 23:02 UTC from 9ce8493 (master) · shaded 0.1.5. Details: build_info.json
 
 # index.html.md
 
@@ -79,8 +79,10 @@ chain = (
 )
 gpl = GeneralProjectionLearner(chain=chain)
 X_proj = gpl.fit_transform(X, y)
-print(X_proj.shape)  # (n_samples, 5)
+print(X_proj.shape)  # (150, 4) on iris
 ```
+
+Each step is learned on the residue of the previous one and the stacked directions are orthonormalised, so the output has at most as many columns as the input has features (4 for iris), even though the chain asks for 3 + 2 = 5 components.
 
 ### Band Projection Matrix
 
@@ -631,7 +633,7 @@ Util
 
 # About this build
 
-This documentation was built on **2026-11-22 22:32 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/9337689d84acea498b5258697bf1edb49d0dd895"><code>9337689</code></a> on branch <code>master</code>, for **shaded 0.1.5** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-05 23:02 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/9ce849377fccadac64adefd28ade027b9cb99baa"><code>9ce8493</code></a> on branch <code>master</code>, for **shaded 0.1.5** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -640,7 +642,7 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                      |
 |---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/i2mint/shaded/commit/9337689d84acea498b5258697bf1edb49d0dd895"><code>9337689d84acea498b5258697bf1edb49d0dd895</code></a> |
+| Commit              | <a href="https://github.com/i2mint/shaded/commit/9ce849377fccadac64adefd28ade027b9cb99baa"><code>9ce849377fccadac64adefd28ade027b9cb99baa</code></a> |
 | Branch              | <code>master</code>                                                                                                                                  |
 | Tags at this commit | none                                                                                                                                                 |
 | Working tree        | clean                                                                                                                                                |
@@ -651,15 +653,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>i2mint/shaded</code>                                                                 |
-| Run          | <a href="https://github.com/i2mint/shaded/actions/runs/45078130128">45078130128</a>        |
+| Run          | <a href="https://github.com/i2mint/shaded/actions/runs/47580012912">47580012912</a>        |
 | Ref          | <code>refs/heads/master</code>                                                             |
-| Event commit | <code>9337689d84acea498b5258697bf1edb49d0dd895</code> (in the history of the built commit) |
+| Event commit | <code>9ce849377fccadac64adefd28ade027b9cb99baa</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.26  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -684,8 +686,8 @@ Latest release: <a href="https://pypi.org/project/shaded/0.1.5/">0.1.5</a>, the 
 
 ```bash
 git clone https://github.com/i2mint/shaded && cd shaded
-git checkout 9337689d84acea498b5258697bf1edb49d0dd895
-pip install "epythet==0.2.23"
+git checkout 9ce849377fccadac64adefd28ade027b9cb99baa
+pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T22:32:52Z",
+  "built_at": "2026-12-05T23:02:19Z",
   "package": {
     "name": "shaded",
     "version": "0.1.5",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "9337689d84acea498b5258697bf1edb49d0dd895",
-    "short_commit": "9337689",
+    "commit": "9ce849377fccadac64adefd28ade027b9cb99baa",
+    "short_commit": "9ce8493",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/shaded",
-    "commit_url": "https://github.com/i2mint/shaded/commit/9337689d84acea498b5258697bf1edb49d0dd895",
+    "commit_url": "https://github.com/i2mint/shaded/commit/9ce849377fccadac64adefd28ade027b9cb99baa",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/shaded",
-    "sha": "9337689d84acea498b5258697bf1edb49d0dd895",
+    "sha": "9ce849377fccadac64adefd28ade027b9cb99baa",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45078130128",
-    "run_url": "https://github.com/i2mint/shaded/actions/runs/45078130128",
+    "run_id": "47580012912",
+    "run_url": "https://github.com/i2mint/shaded/actions/runs/47580012912",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.26",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -64,7 +64,7 @@
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout 9337689d84acea498b5258697bf1edb49d0dd895\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout 9ce849377fccadac64adefd28ade027b9cb99baa\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,
