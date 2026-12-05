@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-05T23:02:19Z",
+  "built_at": "2026-12-05T23:04:35Z",
   "package": {
     "name": "shaded",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "display_name": "shaded",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "9ce849377fccadac64adefd28ade027b9cb99baa",
-    "short_commit": "9ce8493",
+    "commit": "3ec92872185db4d92ea8b1c07bfbcaaa1426c211",
+    "short_commit": "3ec9287",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/shaded",
-    "commit_url": "https://github.com/i2mint/shaded/commit/9ce849377fccadac64adefd28ade027b9cb99baa",
+    "commit_url": "https://github.com/i2mint/shaded/commit/3ec92872185db4d92ea8b1c07bfbcaaa1426c211",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/shaded",
-    "sha": "9ce849377fccadac64adefd28ade027b9cb99baa",
+    "sha": "3ec92872185db4d92ea8b1c07bfbcaaa1426c211",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "47580012912",
-    "run_url": "https://github.com/i2mint/shaded/actions/runs/47580012912",
+    "run_id": "47580222245",
+    "run_url": "https://github.com/i2mint/shaded/actions/runs/47580222245",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.5",
-    "relation": "same",
+    "latest": "0.1.7",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout 9ce849377fccadac64adefd28ade027b9cb99baa\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout 3ec92872185db4d92ea8b1c07bfbcaaa1426c211\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install shaded` gives newer code than these docs describe."
+    ]
   }
 }

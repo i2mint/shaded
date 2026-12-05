@@ -220,10 +220,10 @@
 </span><span id="line-49">    <span class="n">kwargs_feat</span> <span class="o">=</span> <span class="n">kwargs_feat</span> <span class="ow">or</span> <span class="p">{</span><span class="s2">"n_components"</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>
 </span><span id="line-50">    <span class="n">kwargs_clust</span> <span class="o">=</span> <span class="n">kwargs_clust</span> <span class="ow">or</span> <span class="p">{}</span>
 </span><span id="line-51">
-</span><span id="line-52">    <span class="k">assert</span> <span class="p">(</span>
-</span><span id="line-53">        <span class="n">clustering_meth</span> <span class="ow">in</span> <span class="n">clustering_options</span>
-</span><span id="line-54">    <span class="p">),</span> <span class="s2">"clustering options must one of </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
-</span><span id="line-55">        <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">clustering_options</span><span class="p">))</span>
+</span><span id="line-52">    <span class="k">assert</span> <span class="n">clustering_meth</span> <span class="ow">in</span> <span class="n">clustering_options</span><span class="p">,</span> <span class="p">(</span>
+</span><span id="line-53">        <span class="s2">"clustering options must one of </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+</span><span id="line-54">            <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">clustering_options</span><span class="p">))</span>
+</span><span id="line-55">        <span class="p">)</span>
 </span><span id="line-56">    <span class="p">)</span>
 </span><span id="line-57">    <span class="n">clusterer_m</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="s2">"sklearn.cluster"</span><span class="p">),</span> <span class="n">clustering_meth</span><span class="p">)</span>
 </span><span id="line-58">
@@ -492,7 +492,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=59fadc99"></script>
+    <script src="../../_static/documentation_options.js?v=6e0256f3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
