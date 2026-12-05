@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "shaded"
-version = "0.1.6"
+version = "0.1.7"
 description = "Tools for linear dimension reduction"
 readme = "README.md"
 requires-python = ">=3.10"
