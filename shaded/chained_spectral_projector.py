@@ -223,8 +223,6 @@ def learn_chain_proj_matrix(
     :return: a single projection matrix
     """
 
-    from oplot.plot_data_set import scatter_and_color_according_to_y
-
     freq_selection_matrix = None
     if indices is not None:
         freq_selection_matrix = keep_only_indices(indices, n_freq=n_freq)
@@ -239,7 +237,6 @@ def learn_chain_proj_matrix(
         all_proj_matrices.append(proj_matrix)
         # if idx < len(chain) - 1:
         X = residue(proj_matrix, X)
-        # # scatter_and_color_according_to_y(X, y)
         # print(X[:3])
 
     proj_matrix = np.hstack(tuple(all_proj_matrices))
