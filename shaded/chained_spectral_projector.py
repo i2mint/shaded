@@ -49,10 +49,10 @@ def learn_spect_proj(
     kwargs_feat = kwargs_feat or {"n_components": 10}
     kwargs_clust = kwargs_clust or {}
 
-    assert (
-        clustering_meth in clustering_options
-    ), "clustering options must one of {}".format(
-        ", ".join(map(str, clustering_options))
+    assert clustering_meth in clustering_options, (
+        "clustering options must one of {}".format(
+            ", ".join(map(str, clustering_options))
+        )
     )
     clusterer_m = getattr(importlib.import_module("sklearn.cluster"), clustering_meth)
 
