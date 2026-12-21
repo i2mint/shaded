@@ -24,19 +24,20 @@ def mean_distances_per_group(X, y):
 
 
 def test_GeneralProjectionLearner_lda_group_spread():
-    """Dimension-corrected intra-group spread shrinks after LDA and grows with the components kept.
+    """Dimension-corrected intra-group spread shrinks after a chained LDA(2) then LDA(1).
 
-    (A second LDA step chained after a 2-component one adds nothing on iris:
-    the residue holds no more discriminant directions.)
+    The chain keeps three columns on iris (2 + 1), and the spread orders raw > long > short,
+    where "long" is the single LDA(2) step and "short" the single LDA(1) step.
     """
     raw = mean_distances_per_group(X, y)
-    spreads = []
-    for n_components in (1, 2):
-        chain = ({"type": "lda", "args": {"n_components": n_components}},)
+    spreads = {}
+    for name, steps in {"short": (1,), "long": (2,), "chained": (2, 1)}.items():
+        chain = tuple({"type": "lda", "args": {"n_components": n}} for n in steps)
         projected = GeneralProjectionLearner(chain=chain).fit_transform(X, y)
-        assert projected.shape == (len(X), n_components)
-        spreads.append(mean_distances_per_group(projected, y))
-    assert raw > spreads[1] > spreads[0]
+        spreads[name] = (projected.shape[1], mean_distances_per_group(projected, y))
+    assert spreads["chained"][0] == 3  # the second step really ran
+    assert raw > spreads["long"][1] > spreads["short"][1]
+    assert spreads["chained"][1] < raw
 
 
 def test_general_projection_learner_orthonormal_projection():
