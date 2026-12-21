@@ -5,19 +5,17 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-05 23:04 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/3ec92872185db4d92ea8b1c07bfbcaaa1426c211"><code>3ec9287</code></a> on branch <code>master</code>, for **shaded 0.1.6** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-21 09:34 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/4292d1840a0fed7078c9fa893782d002cd4f3c0a"><code>4292d18</code></a> on branch <code>master</code>, for **shaded 0.1.7** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install shaded` gives newer code than these docs describe.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/shaded/commit/3ec92872185db4d92ea8b1c07bfbcaaa1426c211"><code>3ec92872185db4d92ea8b1c07bfbcaaa1426c211</code></a> |
+| Commit | <a href="https://github.com/i2mint/shaded/commit/4292d1840a0fed7078c9fa893782d002cd4f3c0a"><code>4292d1840a0fed7078c9fa893782d002cd4f3c0a</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,9 +26,9 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/shaded</code> |
-| Run | <a href="https://github.com/i2mint/shaded/actions/runs/47580222245">47580222245</a> |
+| Run | <a href="https://github.com/i2mint/shaded/actions/runs/50770780056">50770780056</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>3ec92872185db4d92ea8b1c07bfbcaaa1426c211</code> (in the history of the built commit) |
+| Event commit | <code>4292d1840a0fed7078c9fa893782d002cd4f3c0a</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -55,13 +53,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/shaded/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
+Latest release: <a href="https://pypi.org/project/shaded/0.1.7/">0.1.7</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/shaded && cd shaded
-git checkout 3ec92872185db4d92ea8b1c07bfbcaaa1426c211
+git checkout 4292d1840a0fed7078c9fa893782d002cd4f3c0a
 pip install "epythet==0.2.26"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

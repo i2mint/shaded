@@ -14,7 +14,7 @@ Bases: `BaseEstimator`, `TransformerMixin`
 A class finding the hyperplane spanning the lines found by LDA when trying to
 separate the pair of classes
 
-#### set_fit_request(, classes='$UNCHANGED$', normal='$UNCHANGED$')
+#### set_fit_request(`*`, classes='$UNCHANGED$', normal='$UNCHANGED$')
 
 Configure whether metadata should be requested to be passed to the `fit` method.
 

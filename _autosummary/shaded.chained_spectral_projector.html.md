@@ -31,7 +31,7 @@ set ortho to False
   * **ortho** – boolean, whether or not to orthonormalize the vector onto which to project
 * **Returns:**
 
-#### set_fit_request(, ortho='$UNCHANGED$')
+#### set_fit_request(`*`, ortho='$UNCHANGED$')
 
 Configure whether metadata should be requested to be passed to the `fit` method.
 
