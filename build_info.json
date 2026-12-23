@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-21T09:34:26Z",
+  "built_at": "2026-12-23T19:10:33Z",
   "package": {
     "name": "shaded",
-    "version": "0.1.7",
+    "version": "0.1.8",
     "display_name": "shaded",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "4292d1840a0fed7078c9fa893782d002cd4f3c0a",
-    "short_commit": "4292d18",
+    "commit": "a78f085145e8c9c27a2b8785d7ec7933a6f87dcf",
+    "short_commit": "a78f085",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/shaded",
-    "commit_url": "https://github.com/i2mint/shaded/commit/4292d1840a0fed7078c9fa893782d002cd4f3c0a",
+    "commit_url": "https://github.com/i2mint/shaded/commit/a78f085145e8c9c27a2b8785d7ec7933a6f87dcf",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/shaded",
-    "sha": "4292d1840a0fed7078c9fa893782d002cd4f3c0a",
+    "sha": "a78f085145e8c9c27a2b8785d7ec7933a6f87dcf",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "50770780056",
-    "run_url": "https://github.com/i2mint/shaded/actions/runs/50770780056",
+    "run_id": "51415002881",
+    "run_url": "https://github.com/i2mint/shaded/actions/runs/51415002881",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.26",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,14 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.7",
-    "relation": "same",
+    "latest": "0.1.9",
+    "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout 4292d1840a0fed7078c9fa893782d002cd4f3c0a\npip install \"epythet==0.2.26\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/shaded && cd shaded\ngit checkout a78f085145e8c9c27a2b8785d7ec7933a6f87dcf\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install shaded` gives newer code than these docs describe."
+    ]
   }
 }

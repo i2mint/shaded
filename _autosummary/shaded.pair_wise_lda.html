@@ -136,6 +136,22 @@
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></p>
 <p>A class finding the hyperplane spanning the lines found by LDA when trying to
 separate the pair of classes</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>n_components</strong> – how many pairs to keep, the first ones in the order of the
+classes (by default, all)</p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_iris</span>
+</span><span id="line-2"><span class="gp">&gt;&gt;&gt; </span><span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_iris</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># 4 features, and 3 classes so 3 pairs</span>
+</span><span id="line-3"><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">n_components</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+</span><span id="line-4"><span class="gp">... </span>    <span class="n">plda</span> <span class="o">=</span> <span class="n">PairwiseLda</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="n">n_components</span><span class="p">)</span>
+</span><span id="line-5"><span class="gp">... </span>    <span class="n">plda</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</span><span id="line-6"><span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">plda</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</span><span id="line-7"><span class="go">(150, 3)</span>
+</span><span id="line-8"><span class="go">(150, 2)</span>
+</span></code></pre></div>
+</div>
 <dl class="py method">
 <dt class="sig sig-object py" id="shaded.pair_wise_lda.PairwiseLda.set_fit_request">
 <span class="sig-name descname"><span class="pre">set_fit_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">classes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$UNCHANGED$'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$UNCHANGED$'</span></span></em><span class="sig-paren">)</span><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#shaded.pair_wise_lda.PairwiseLda.set_fit_request" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#shaded.pair_wise_lda.PairwiseLda.set_fit_request'">¶</a></dt>
@@ -195,7 +211,7 @@ parameters and not others.</p>
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=ca7ad2ea"></script>
+<script src="../_static/documentation_options.js?v=22607128"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

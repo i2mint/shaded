@@ -1,15 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-21 09:34 UTC** from commit 4292d18 on branch master, for **shaded 0.1.7** (from pyproject.toml).
+This documentation was built on **2026-12-23 19:10 UTC** from commit a78f085 on branch master, for **shaded 0.1.8** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install shaded` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 4292d1840a0fed7078c9fa893782d002cd4f3c0a |
+| Commit              | a78f085145e8c9c27a2b8785d7ec7933a6f87dcf |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -20,15 +22,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/shaded                                                                 |
-| Run          | 50770780056                                                                   |
+| Run          | 51415002881                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 4292d1840a0fed7078c9fa893782d002cd4f3c0a (in the history of the built commit) |
+| Event commit | a78f085145e8c9c27a2b8785d7ec7933a6f87dcf (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.26  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +49,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.7, the same as the documented version.
+Latest release: 0.1.9, newer than the documented version (0.1.8).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/shaded && cd shaded
-git checkout 4292d1840a0fed7078c9fa893782d002cd4f3c0a
-pip install "epythet==0.2.26"
+git checkout a78f085145e8c9c27a2b8785d7ec7933a6f87dcf
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

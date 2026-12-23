@@ -14,6 +14,21 @@ Bases: `BaseEstimator`, `TransformerMixin`
 A class finding the hyperplane spanning the lines found by LDA when trying to
 separate the pair of classes
 
+* **Parameters:**
+  **n_components** – how many pairs to keep, the first ones in the order of the
+  classes (by default, all)
+
+```pycon
+>>> from sklearn.datasets import load_iris
+>>> X, y = load_iris(return_X_y=True)  # 4 features, and 3 classes so 3 pairs
+>>> for n_components in (None, 2):
+...     plda = PairwiseLda(n_components=n_components)
+...     plda.fit(X, y)
+...     print(plda.transform(X).shape)
+(150, 3)
+(150, 2)
+```
+
 #### set_fit_request(`*`, classes='$UNCHANGED$', normal='$UNCHANGED$')
 
 Configure whether metadata should be requested to be passed to the `fit` method.
