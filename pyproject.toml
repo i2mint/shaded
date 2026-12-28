@@ -15,10 +15,7 @@ keywords = []
 authors = []
 dependencies = [
     "importlib_resources",
-    "matplotlib",
     "numpy",
-    "oplot",
-    "pytest",
     "scikit-learn",
 ]
 
@@ -26,6 +23,7 @@ dependencies = [
 Homepage = "https://github.com/i2mint/shaded"
 
 [project.optional-dependencies]
+plot = ["matplotlib"]
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",

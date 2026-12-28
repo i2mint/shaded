@@ -215,7 +215,15 @@ def visualize_buckets(buckets, cmap="Spectral"):
     :return: a plot
     """
 
-    import matplotlib.pyplot as plt
+    try:
+        from matplotlib import pyplot as plt
+    except ModuleNotFoundError as exc:
+        if exc.name != "matplotlib":
+            raise
+        raise ImportError(
+            "Bucket visualization requires Matplotlib. Install it with "
+            '`pip install "shaded[plot]"`.'
+        ) from exc
 
     colors = []
     all_indices = [item for sublist in buckets for item in sublist]
