@@ -400,84 +400,81 @@
 </span><span id="line-223"><span class="sd">    :return: a single projection matrix</span>
 </span><span id="line-224"><span class="sd">    """</span>
 </span><span id="line-225">
-</span><span id="line-226">    <span class="kn">from</span><span class="w"> </span><span class="nn">oplot.plot_data_set</span><span class="w"> </span><span class="kn">import</span> <span class="n">scatter_and_color_according_to_y</span>
-</span><span id="line-227">
-</span><span id="line-228">    <span class="n">freq_selection_matrix</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="line-229">    <span class="k">if</span> <span class="n">indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-230">        <span class="n">freq_selection_matrix</span> <span class="o">=</span> <span class="n">keep_only_indices</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="n">n_freq</span><span class="p">)</span>
-</span><span id="line-231">        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">freq_selection_matrix</span><span class="p">)</span>
-</span><span id="line-232">
-</span><span id="line-233">    <span class="n">all_proj_matrices</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="line-234">    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mat_dict</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chain</span><span class="p">):</span>
-</span><span id="line-235">        <span class="n">kwargs_feat</span> <span class="o">=</span> <span class="n">mat_dict</span><span class="p">[</span><span class="s2">"args"</span><span class="p">]</span>
-</span><span id="line-236">        <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">learn_spect_proj</span><span class="p">(</span>
-</span><span id="line-237">            <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">spectral_proj_name</span><span class="o">=</span><span class="n">mat_dict</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span> <span class="n">kwargs_feat</span><span class="o">=</span><span class="n">kwargs_feat</span>
-</span><span id="line-238">        <span class="p">)</span>
-</span><span id="line-239">        <span class="n">all_proj_matrices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">)</span>
-</span><span id="line-240">        <span class="c1"># if idx &lt; len(chain) - 1:</span>
-</span><span id="line-241">        <span class="n">X</span> <span class="o">=</span> <span class="n">residue</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
-</span><span id="line-242">        <span class="c1"># # scatter_and_color_according_to_y(X, y)</span>
-</span><span id="line-243">        <span class="c1"># print(X[:3])</span>
-</span><span id="line-244">
-</span><span id="line-245">    <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">all_proj_matrices</span><span class="p">))</span>
-</span><span id="line-246">    <span class="k">if</span> <span class="n">indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-247">        <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">freq_selection_matrix</span><span class="p">,</span> <span class="n">proj_matrix</span><span class="p">)</span>
-</span><span id="line-248">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">)</span></div>
+</span><span id="line-226">    <span class="n">freq_selection_matrix</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="line-227">    <span class="k">if</span> <span class="n">indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-228">        <span class="n">freq_selection_matrix</span> <span class="o">=</span> <span class="n">keep_only_indices</span><span class="p">(</span><span class="n">indices</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="n">n_freq</span><span class="p">)</span>
+</span><span id="line-229">        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">freq_selection_matrix</span><span class="p">)</span>
+</span><span id="line-230">
+</span><span id="line-231">    <span class="n">all_proj_matrices</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="line-232">    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">mat_dict</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chain</span><span class="p">):</span>
+</span><span id="line-233">        <span class="n">kwargs_feat</span> <span class="o">=</span> <span class="n">mat_dict</span><span class="p">[</span><span class="s2">"args"</span><span class="p">]</span>
+</span><span id="line-234">        <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">learn_spect_proj</span><span class="p">(</span>
+</span><span id="line-235">            <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">spectral_proj_name</span><span class="o">=</span><span class="n">mat_dict</span><span class="p">[</span><span class="s2">"type"</span><span class="p">],</span> <span class="n">kwargs_feat</span><span class="o">=</span><span class="n">kwargs_feat</span>
+</span><span id="line-236">        <span class="p">)</span>
+</span><span id="line-237">        <span class="n">all_proj_matrices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">)</span>
+</span><span id="line-238">        <span class="c1"># if idx &lt; len(chain) - 1:</span>
+</span><span id="line-239">        <span class="n">X</span> <span class="o">=</span> <span class="n">residue</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span>
+</span><span id="line-240">        <span class="c1"># print(X[:3])</span>
+</span><span id="line-241">
+</span><span id="line-242">    <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">all_proj_matrices</span><span class="p">))</span>
+</span><span id="line-243">    <span class="k">if</span> <span class="n">indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-244">        <span class="n">proj_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">freq_selection_matrix</span><span class="p">,</span> <span class="n">proj_matrix</span><span class="p">)</span>
+</span><span id="line-245">    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">proj_matrix</span><span class="p">)</span></div>
 
+</span><span id="line-246">
+</span><span id="line-247">
+</span><span id="line-248"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformerMixin</span><span class="p">,</span> <span class="n">BaseEstimator</span>
 </span><span id="line-249">
 </span><span id="line-250">
-</span><span id="line-251"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformerMixin</span><span class="p">,</span> <span class="n">BaseEstimator</span>
-</span><span id="line-252">
-</span><span id="line-253">
 <div class="viewcode-block" id="GeneralProjectionLearner">
 <a class="viewcode-back" href="../../_autosummary/shaded.chained_spectral_projector.html#shaded.chained_spectral_projector.GeneralProjectionLearner">[docs]</a>
-</span><span id="line-254"><span class="k">class</span><span class="w"> </span><span class="nc">GeneralProjectionLearner</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span><span class="p">):</span>
-</span><span id="line-255">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-</span><span id="line-256">        <span class="bp">self</span><span class="p">,</span>
-</span><span id="line-257">        <span class="n">chain</span><span class="o">=</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"pca"</span><span class="p">,</span> <span class="s2">"args"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"n_components"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}},),</span>
-</span><span id="line-258">        <span class="n">indices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="line-259">        <span class="n">n_freq</span><span class="o">=</span><span class="mi">1025</span><span class="p">,</span>
-</span><span id="line-260">    <span class="p">):</span>
-</span><span id="line-261">        <span class="bp">self</span><span class="o">.</span><span class="n">chain</span> <span class="o">=</span> <span class="n">chain</span>
-</span><span id="line-262">        <span class="bp">self</span><span class="o">.</span><span class="n">indices</span> <span class="o">=</span> <span class="n">indices</span>
-</span><span id="line-263">        <span class="bp">self</span><span class="o">.</span><span class="n">n_freq</span> <span class="o">=</span> <span class="n">n_freq</span>
-</span><span id="line-264">
+</span><span id="line-251"><span class="k">class</span><span class="w"> </span><span class="nc">GeneralProjectionLearner</span><span class="p">(</span><span class="n">BaseEstimator</span><span class="p">,</span> <span class="n">TransformerMixin</span><span class="p">):</span>
+</span><span id="line-252">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span id="line-253">        <span class="bp">self</span><span class="p">,</span>
+</span><span id="line-254">        <span class="n">chain</span><span class="o">=</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"pca"</span><span class="p">,</span> <span class="s2">"args"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"n_components"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}},),</span>
+</span><span id="line-255">        <span class="n">indices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="line-256">        <span class="n">n_freq</span><span class="o">=</span><span class="mi">1025</span><span class="p">,</span>
+</span><span id="line-257">    <span class="p">):</span>
+</span><span id="line-258">        <span class="bp">self</span><span class="o">.</span><span class="n">chain</span> <span class="o">=</span> <span class="n">chain</span>
+</span><span id="line-259">        <span class="bp">self</span><span class="o">.</span><span class="n">indices</span> <span class="o">=</span> <span class="n">indices</span>
+</span><span id="line-260">        <span class="bp">self</span><span class="o">.</span><span class="n">n_freq</span> <span class="o">=</span> <span class="n">n_freq</span>
+</span><span id="line-261">
 <div class="viewcode-block" id="GeneralProjectionLearner.fit">
 <a class="viewcode-back" href="../../_autosummary/shaded.chained_spectral_projector.html#shaded.chained_spectral_projector.GeneralProjectionLearner.fit">[docs]</a>
-</span><span id="line-265">    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ortho</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-</span><span id="line-266"><span class="w">        </span><span class="sd">"""</span>
-</span><span id="line-267"><span class="sd">        Ortho set to True will make it so that the projection into the subspace will be "direction agnostic", which</span>
-</span><span id="line-268"><span class="sd">        makes sense in terms of pure dimension reduction. But for some model, like lda, the length of the vectors onto</span>
-</span><span id="line-269"><span class="sd">        which we will project represent the relative importance of those directions. In that case it may make sense to</span>
-</span><span id="line-270"><span class="sd">        set ortho to False</span>
-</span><span id="line-271">
-</span><span id="line-272"><span class="sd">        :param X: array of vectors</span>
-</span><span id="line-273"><span class="sd">        :param y: array of tags</span>
-</span><span id="line-274"><span class="sd">        :param ortho: boolean, whether or not to orthonormalize the vector onto which to project</span>
-</span><span id="line-275"><span class="sd">        :return:</span>
-</span><span id="line-276"><span class="sd">        """</span>
-</span><span id="line-277">
-</span><span id="line-278">        <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span> <span class="o">=</span> <span class="n">learn_chain_proj_matrix</span><span class="p">(</span>
-</span><span id="line-279">            <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="p">,</span> <span class="n">indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_freq</span>
-</span><span id="line-280">        <span class="p">)</span>
-</span><span id="line-281">        <span class="k">if</span> <span class="n">ortho</span><span class="p">:</span>
-</span><span id="line-282">            <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span> <span class="o">=</span> <span class="n">orth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
-</span><span id="line-283">            <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
-</span><span id="line-284">        <span class="k">else</span><span class="p">:</span>
-</span><span id="line-285">            <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
-</span><span id="line-286">        <span class="k">return</span> <span class="bp">self</span></div>
+</span><span id="line-262">    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ortho</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+</span><span id="line-263"><span class="w">        </span><span class="sd">"""</span>
+</span><span id="line-264"><span class="sd">        Ortho set to True will make it so that the projection into the subspace will be "direction agnostic", which</span>
+</span><span id="line-265"><span class="sd">        makes sense in terms of pure dimension reduction. But for some model, like lda, the length of the vectors onto</span>
+</span><span id="line-266"><span class="sd">        which we will project represent the relative importance of those directions. In that case it may make sense to</span>
+</span><span id="line-267"><span class="sd">        set ortho to False</span>
+</span><span id="line-268">
+</span><span id="line-269"><span class="sd">        :param X: array of vectors</span>
+</span><span id="line-270"><span class="sd">        :param y: array of tags</span>
+</span><span id="line-271"><span class="sd">        :param ortho: boolean, whether or not to orthonormalize the vector onto which to project</span>
+</span><span id="line-272"><span class="sd">        :return:</span>
+</span><span id="line-273"><span class="sd">        """</span>
+</span><span id="line-274">
+</span><span id="line-275">        <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span> <span class="o">=</span> <span class="n">learn_chain_proj_matrix</span><span class="p">(</span>
+</span><span id="line-276">            <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">chain</span><span class="p">,</span> <span class="n">indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">indices</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">n_freq</span>
+</span><span id="line-277">        <span class="p">)</span>
+</span><span id="line-278">        <span class="k">if</span> <span class="n">ortho</span><span class="p">:</span>
+</span><span id="line-279">            <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span> <span class="o">=</span> <span class="n">orth</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</span><span id="line-280">            <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</span><span id="line-281">        <span class="k">else</span><span class="p">:</span>
+</span><span id="line-282">            <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</span><span id="line-283">        <span class="k">return</span> <span class="bp">self</span></div>
 
-</span><span id="line-287">
-</span><span id="line-288">    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-</span><span id="line-289">        <span class="c1"># lower the dimension of the vectors by projecting in the subspace</span>
-</span><span id="line-290">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">)</span>
-</span><span id="line-291">
-</span><span id="line-292">    <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-</span><span id="line-293">        <span class="c1"># projects in the SAME space, the dimension is unchanged</span>
-</span><span id="line-294">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span><span class="p">)</span>
-</span><span id="line-295">
-</span><span id="line-296">    <span class="k">def</span><span class="w"> </span><span class="nf">space_residue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-</span><span id="line-297">        <span class="k">return</span> <span class="n">X</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span><span class="p">)</span></div>
+</span><span id="line-284">
+</span><span id="line-285">    <span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span><span id="line-286">        <span class="c1"># lower the dimension of the vectors by projecting in the subspace</span>
+</span><span id="line-287">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">scalings</span><span class="p">)</span>
+</span><span id="line-288">
+</span><span id="line-289">    <span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span><span id="line-290">        <span class="c1"># projects in the SAME space, the dimension is unchanged</span>
+</span><span id="line-291">        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span><span class="p">)</span>
+</span><span id="line-292">
+</span><span id="line-293">    <span class="k">def</span><span class="w"> </span><span class="nf">space_residue</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+</span><span id="line-294">        <span class="k">return</span> <span class="n">X</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection_</span><span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -492,7 +489,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=22607128"></script>
+    <script src="../../_static/documentation_options.js?v=8618f531"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

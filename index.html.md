@@ -21,6 +21,15 @@
 pip install shaded
 ```
 
+The core projection and bucketing functions do not require plotting tools.
+To use `visualize_buckets`, install the optional plotting dependencies:
+
+```bash
+pip install "shaded[plot]"
+```
+
+For development and tests, use `pip install -e ".[dev]"` from a checkout.
+
 ---
 
 ## Usage Examples

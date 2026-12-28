@@ -401,124 +401,132 @@
 </span><span id="line-215"><span class="sd">    :return: a plot</span>
 </span><span id="line-216"><span class="sd">    """</span>
 </span><span id="line-217">
-</span><span id="line-218">    <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-</span><span id="line-219">
-</span><span id="line-220">    <span class="n">colors</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span id="line-221">    <span class="n">all_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">buckets</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">]</span>
-</span><span id="line-222">    <span class="n">buckets</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
-</span><span id="line-223">    <span class="n">min_idx</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">all_indices</span><span class="p">)</span>
-</span><span id="line-224">    <span class="n">max_idx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">all_indices</span><span class="p">)</span>
-</span><span id="line-225">    <span class="n">aspect</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="p">(</span><span class="n">max_idx</span> <span class="o">-</span> <span class="n">min_idx</span><span class="p">)</span>
-</span><span id="line-226">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">bucket</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buckets</span><span class="p">):</span>
-</span><span id="line-227">        <span class="k">for</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bucket</span><span class="p">)):</span>
-</span><span id="line-228">            <span class="n">colors</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
-</span><span id="line-229">    <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="n">aspect</span><span class="p">)</span>
-</span><span id="line-230">    <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
-</span><span id="line-231">    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"high frequencies on top"</span><span class="p">)</span>
-</span><span id="line-232">    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
+</span><span id="line-218">    <span class="k">try</span><span class="p">:</span>
+</span><span id="line-219">        <span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+</span><span id="line-220">    <span class="k">except</span> <span class="ne">ModuleNotFoundError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="line-221">        <span class="k">if</span> <span class="n">exc</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"matplotlib"</span><span class="p">:</span>
+</span><span id="line-222">            <span class="k">raise</span>
+</span><span id="line-223">        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+</span><span id="line-224">            <span class="s2">"Bucket visualization requires Matplotlib. Install it with "</span>
+</span><span id="line-225">            <span class="s1">'`pip install "shaded[plot]"`.'</span>
+</span><span id="line-226">        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span><span id="line-227">
+</span><span id="line-228">    <span class="n">colors</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span id="line-229">    <span class="n">all_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">item</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">buckets</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">]</span>
+</span><span id="line-230">    <span class="n">buckets</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+</span><span id="line-231">    <span class="n">min_idx</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">all_indices</span><span class="p">)</span>
+</span><span id="line-232">    <span class="n">max_idx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">all_indices</span><span class="p">)</span>
+</span><span id="line-233">    <span class="n">aspect</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="p">(</span><span class="n">max_idx</span> <span class="o">-</span> <span class="n">min_idx</span><span class="p">)</span>
+</span><span id="line-234">    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">bucket</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buckets</span><span class="p">):</span>
+</span><span id="line-235">        <span class="k">for</span> <span class="n">repeat</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bucket</span><span class="p">)):</span>
+</span><span id="line-236">            <span class="n">colors</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)])</span>
+</span><span id="line-237">    <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">colors</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">cmap</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="n">aspect</span><span class="p">)</span>
+</span><span id="line-238">    <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+</span><span id="line-239">    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"high frequencies on top"</span><span class="p">)</span>
+</span><span id="line-240">    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></div>
 
-</span><span id="line-233">
-</span><span id="line-234">
+</span><span id="line-241">
+</span><span id="line-242">
 <div class="viewcode-block" id="make_band_matrix_row">
 <a class="viewcode-back" href="../../_autosummary/shaded.band_projection_matrix.html#shaded.band_projection_matrix.make_band_matrix_row">[docs]</a>
-</span><span id="line-235"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_matrix_row</span><span class="p">(</span><span class="n">list_entries</span><span class="p">,</span> <span class="n">row_len</span><span class="p">):</span>
-</span><span id="line-236"><span class="w">    </span><span class="sd">"""</span>
-</span><span id="line-237"><span class="sd">    Makes a row for the spectral bucket matrix. The row is zero everywhere except on the entries of index in</span>
-</span><span id="line-238"><span class="sd">    list_entries where it is 1 / len(list_entries)</span>
-</span><span id="line-239">
-</span><span id="line-240"><span class="sd">    :param list_entries: the indices of non zero entries of the row</span>
-</span><span id="line-241"><span class="sd">    :param row_len: the length of the row</span>
-</span><span id="line-242"><span class="sd">    :return: an array of length row_len as described above</span>
-</span><span id="line-243">
-</span><span id="line-244"><span class="sd">    &gt;&gt;&gt; make_band_matrix_row([3], 5)</span>
-</span><span id="line-245"><span class="sd">    array([0., 0., 0., 1., 0.])</span>
-</span><span id="line-246"><span class="sd">    &gt;&gt;&gt; make_band_matrix_row([0, 3], 5)</span>
-</span><span id="line-247"><span class="sd">    array([0.5, 0. , 0. , 0.5, 0. ])</span>
-</span><span id="line-248">
-</span><span id="line-249"><span class="sd">    """</span>
-</span><span id="line-250">
-</span><span id="line-251">    <span class="n">n_non_zero</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_entries</span><span class="p">)</span>
-</span><span id="line-252">    <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-</span><span id="line-253">        <span class="p">[</span><span class="mi">0</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">list_entries</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">n_non_zero</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row_len</span><span class="p">)]</span>
-</span><span id="line-254">    <span class="p">)</span>
-</span><span id="line-255">    <span class="k">return</span> <span class="n">row</span></div>
-
+</span><span id="line-243"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_matrix_row</span><span class="p">(</span><span class="n">list_entries</span><span class="p">,</span> <span class="n">row_len</span><span class="p">):</span>
+</span><span id="line-244"><span class="w">    </span><span class="sd">"""</span>
+</span><span id="line-245"><span class="sd">    Makes a row for the spectral bucket matrix. The row is zero everywhere except on the entries of index in</span>
+</span><span id="line-246"><span class="sd">    list_entries where it is 1 / len(list_entries)</span>
+</span><span id="line-247">
+</span><span id="line-248"><span class="sd">    :param list_entries: the indices of non zero entries of the row</span>
+</span><span id="line-249"><span class="sd">    :param row_len: the length of the row</span>
+</span><span id="line-250"><span class="sd">    :return: an array of length row_len as described above</span>
+</span><span id="line-251">
+</span><span id="line-252"><span class="sd">    &gt;&gt;&gt; make_band_matrix_row([3], 5)</span>
+</span><span id="line-253"><span class="sd">    array([0., 0., 0., 1., 0.])</span>
+</span><span id="line-254"><span class="sd">    &gt;&gt;&gt; make_band_matrix_row([0, 3], 5)</span>
+</span><span id="line-255"><span class="sd">    array([0.5, 0. , 0. , 0.5, 0. ])</span>
 </span><span id="line-256">
-</span><span id="line-257">
+</span><span id="line-257"><span class="sd">    """</span>
+</span><span id="line-258">
+</span><span id="line-259">    <span class="n">n_non_zero</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">list_entries</span><span class="p">)</span>
+</span><span id="line-260">    <span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span><span id="line-261">        <span class="p">[</span><span class="mi">0</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">list_entries</span> <span class="k">else</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">n_non_zero</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">row_len</span><span class="p">)]</span>
+</span><span id="line-262">    <span class="p">)</span>
+</span><span id="line-263">    <span class="k">return</span> <span class="n">row</span></div>
+
+</span><span id="line-264">
+</span><span id="line-265">
 <div class="viewcode-block" id="make_band_matrix">
 <a class="viewcode-back" href="../../_autosummary/shaded.band_projection_matrix.html#shaded.band_projection_matrix.make_band_matrix">[docs]</a>
-</span><span id="line-258"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_matrix</span><span class="p">(</span><span class="n">buckets</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="n">DFLT_N_FREQ</span><span class="p">):</span>
-</span><span id="line-259"><span class="w">    </span><span class="sd">"""</span>
-</span><span id="line-260"><span class="sd">    Given a list of n list of indices, make a matrix of size n by n_freq where the entries of row k are 0</span>
-</span><span id="line-261"><span class="sd">    everywhere except at the index in the k list of buckets, where the entries are the inverse of the length</span>
-</span><span id="line-262"><span class="sd">    of that bucket</span>
-</span><span id="line-263">
-</span><span id="line-264"><span class="sd">    :param buckets: a list of list containing the indices of non zero entries of the corresponding row</span>
-</span><span id="line-265"><span class="sd">    :param n_freq: the number of column of the matrix</span>
-</span><span id="line-266"><span class="sd">    :return: a len(buckets) by n_freq matrix</span>
-</span><span id="line-267">
-</span><span id="line-268"><span class="sd">    &gt;&gt;&gt; buckets = make_buckets(n_buckets=15, freqs_weighting=lambda x: np.log(x + 0.001), freq_range=(200, 1000))</span>
-</span><span id="line-269"><span class="sd">    &gt;&gt;&gt; M = make_band_matrix(buckets, n_freq=1025)</span>
-</span><span id="line-270"><span class="sd">    &gt;&gt;&gt; print(M.shape)</span>
-</span><span id="line-271"><span class="sd">    (15, 1025)</span>
-</span><span id="line-272">
-</span><span id="line-273"><span class="sd">    &gt;&gt;&gt; # the matrix sends each of the 200 first unitary vector to the zero vector (not below is not a mathematical proof of that, but solid clue)</span>
-</span><span id="line-274"><span class="sd">    &gt;&gt;&gt; vec = [1] * 200 + [0] * (1025 - 200)</span>
-</span><span id="line-275"><span class="sd">    &gt;&gt;&gt; print(np.dot(M, vec))</span>
-</span><span id="line-276"><span class="sd">    [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]</span>
-</span><span id="line-277">
-</span><span id="line-278"><span class="sd">    &gt;&gt;&gt; # after that, we get non zero output (in general at least)</span>
-</span><span id="line-279"><span class="sd">    &gt;&gt;&gt; vec = [1] * 200 + [1] + [0] * (1025 - 201)</span>
-</span><span id="line-280"><span class="sd">    &gt;&gt;&gt; print(np.dot(M, vec))</span>
-</span><span id="line-281"><span class="sd">    [0.01612903 0.         0.         0.         0.         0.</span>
-</span><span id="line-282"><span class="sd">     0.         0.         0.         0.         0.         0.</span>
-</span><span id="line-283"><span class="sd">     0.         0.         0.        ]</span>
-</span><span id="line-284">
-</span><span id="line-285"><span class="sd">    """</span>
-</span><span id="line-286">
-</span><span id="line-287">    <span class="n">n_bands</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">buckets</span><span class="p">)</span>
-</span><span id="line-288">    <span class="n">bucket_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_bands</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">))</span>
-</span><span id="line-289">    <span class="k">for</span> <span class="n">row_idx</span><span class="p">,</span> <span class="n">bucket</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buckets</span><span class="p">):</span>
-</span><span id="line-290">        <span class="n">row</span> <span class="o">=</span> <span class="n">make_band_matrix_row</span><span class="p">(</span><span class="n">list_entries</span><span class="o">=</span><span class="n">bucket</span><span class="p">,</span> <span class="n">row_len</span><span class="o">=</span><span class="n">n_freq</span><span class="p">)</span>
-</span><span id="line-291">        <span class="n">bucket_matrix</span><span class="p">[</span><span class="n">row_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span>
-</span><span id="line-292">    <span class="k">return</span> <span class="n">bucket_matrix</span></div>
-
-</span><span id="line-293">
+</span><span id="line-266"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_matrix</span><span class="p">(</span><span class="n">buckets</span><span class="p">,</span> <span class="n">n_freq</span><span class="o">=</span><span class="n">DFLT_N_FREQ</span><span class="p">):</span>
+</span><span id="line-267"><span class="w">    </span><span class="sd">"""</span>
+</span><span id="line-268"><span class="sd">    Given a list of n list of indices, make a matrix of size n by n_freq where the entries of row k are 0</span>
+</span><span id="line-269"><span class="sd">    everywhere except at the index in the k list of buckets, where the entries are the inverse of the length</span>
+</span><span id="line-270"><span class="sd">    of that bucket</span>
+</span><span id="line-271">
+</span><span id="line-272"><span class="sd">    :param buckets: a list of list containing the indices of non zero entries of the corresponding row</span>
+</span><span id="line-273"><span class="sd">    :param n_freq: the number of column of the matrix</span>
+</span><span id="line-274"><span class="sd">    :return: a len(buckets) by n_freq matrix</span>
+</span><span id="line-275">
+</span><span id="line-276"><span class="sd">    &gt;&gt;&gt; buckets = make_buckets(n_buckets=15, freqs_weighting=lambda x: np.log(x + 0.001), freq_range=(200, 1000))</span>
+</span><span id="line-277"><span class="sd">    &gt;&gt;&gt; M = make_band_matrix(buckets, n_freq=1025)</span>
+</span><span id="line-278"><span class="sd">    &gt;&gt;&gt; print(M.shape)</span>
+</span><span id="line-279"><span class="sd">    (15, 1025)</span>
+</span><span id="line-280">
+</span><span id="line-281"><span class="sd">    &gt;&gt;&gt; # the matrix sends each of the 200 first unitary vector to the zero vector (not below is not a mathematical proof of that, but solid clue)</span>
+</span><span id="line-282"><span class="sd">    &gt;&gt;&gt; vec = [1] * 200 + [0] * (1025 - 200)</span>
+</span><span id="line-283"><span class="sd">    &gt;&gt;&gt; print(np.dot(M, vec))</span>
+</span><span id="line-284"><span class="sd">    [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]</span>
+</span><span id="line-285">
+</span><span id="line-286"><span class="sd">    &gt;&gt;&gt; # after that, we get non zero output (in general at least)</span>
+</span><span id="line-287"><span class="sd">    &gt;&gt;&gt; vec = [1] * 200 + [1] + [0] * (1025 - 201)</span>
+</span><span id="line-288"><span class="sd">    &gt;&gt;&gt; print(np.dot(M, vec))</span>
+</span><span id="line-289"><span class="sd">    [0.01612903 0.         0.         0.         0.         0.</span>
+</span><span id="line-290"><span class="sd">     0.         0.         0.         0.         0.         0.</span>
+</span><span id="line-291"><span class="sd">     0.         0.         0.        ]</span>
+</span><span id="line-292">
+</span><span id="line-293"><span class="sd">    """</span>
 </span><span id="line-294">
+</span><span id="line-295">    <span class="n">n_bands</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">buckets</span><span class="p">)</span>
+</span><span id="line-296">    <span class="n">bucket_matrix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n_bands</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">))</span>
+</span><span id="line-297">    <span class="k">for</span> <span class="n">row_idx</span><span class="p">,</span> <span class="n">bucket</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">buckets</span><span class="p">):</span>
+</span><span id="line-298">        <span class="n">row</span> <span class="o">=</span> <span class="n">make_band_matrix_row</span><span class="p">(</span><span class="n">list_entries</span><span class="o">=</span><span class="n">bucket</span><span class="p">,</span> <span class="n">row_len</span><span class="o">=</span><span class="n">n_freq</span><span class="p">)</span>
+</span><span id="line-299">        <span class="n">bucket_matrix</span><span class="p">[</span><span class="n">row_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span>
+</span><span id="line-300">    <span class="k">return</span> <span class="n">bucket_matrix</span></div>
+
+</span><span id="line-301">
+</span><span id="line-302">
 <div class="viewcode-block" id="make_band_proj_matrix">
 <a class="viewcode-back" href="../../_autosummary/shaded.band_projection_matrix.html#shaded.band_projection_matrix.make_band_proj_matrix">[docs]</a>
-</span><span id="line-295"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_proj_matrix</span><span class="p">(</span>
-</span><span id="line-296">    <span class="n">n_buckets</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-</span><span id="line-297">    <span class="n">n_freq</span><span class="o">=</span><span class="n">DFLT_N_FREQ</span><span class="p">,</span>
-</span><span id="line-298">    <span class="n">freqs_weighting</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
-</span><span id="line-299">    <span class="n">non_empty_bucket</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="line-300">    <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="line-301"><span class="p">):</span>
-</span><span id="line-302"><span class="w">    </span><span class="sd">"""</span>
-</span><span id="line-303"><span class="sd">    Uses make_buckets and make_band_matrix to make a band-based projection matrix</span>
-</span><span id="line-304">
-</span><span id="line-305"><span class="sd">    :param n_buckets: final number of buckets</span>
-</span><span id="line-306"><span class="sd">    :param freqs_weighting: any function assigning a non-negative value to each</span>
-</span><span id="line-307"><span class="sd">                            element in the freq_range</span>
-</span><span id="line-308"><span class="sd">                            If given a list, the function will be assumed</span>
-</span><span id="line-309"><span class="sd">                            to be the one to one mapping the frequencies to the value in the list</span>
-</span><span id="line-310">
-</span><span id="line-311"><span class="sd">    :param n_freq: the number of column of the matrix</span>
-</span><span id="line-312"><span class="sd">    :param non_empty_bucket: if set to true, all buckets will have at least one element</span>
-</span><span id="line-313"><span class="sd">    :param reverse: if set to true, will start aggregating higher frequencies instead</span>
-</span><span id="line-314"><span class="sd">    :return: a len(buckets) by n_freq matrix</span>
-</span><span id="line-315">
-</span><span id="line-316"><span class="sd">    &gt;&gt;&gt; make_band_proj_matrix(n_buckets=3, n_freq=10)</span>
-</span><span id="line-317"><span class="sd">    array([[0.14285714, 0.14285714, 0.14285714, 0.14285714, 0.14285714,</span>
-</span><span id="line-318"><span class="sd">            0.14285714, 0.14285714, 0.        , 0.        , 0.        ],</span>
-</span><span id="line-319"><span class="sd">           [0.        , 0.        , 0.        , 0.        , 0.        ,</span>
-</span><span id="line-320"><span class="sd">            0.        , 0.        , 0.33333333, 0.33333333, 0.33333333]])</span>
-</span><span id="line-321">
-</span><span id="line-322"><span class="sd">    """</span>
-</span><span id="line-323">    <span class="n">buckets</span> <span class="o">=</span> <span class="n">make_buckets</span><span class="p">(</span>
-</span><span id="line-324">        <span class="n">n_buckets</span><span class="p">,</span> <span class="n">freqs_weighting</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">),</span> <span class="n">non_empty_bucket</span><span class="p">,</span> <span class="n">reverse</span>
-</span><span id="line-325">    <span class="p">)</span>
-</span><span id="line-326">    <span class="k">return</span> <span class="n">make_band_matrix</span><span class="p">(</span><span class="n">buckets</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">)</span></div>
+</span><span id="line-303"><span class="k">def</span><span class="w"> </span><span class="nf">make_band_proj_matrix</span><span class="p">(</span>
+</span><span id="line-304">    <span class="n">n_buckets</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+</span><span id="line-305">    <span class="n">n_freq</span><span class="o">=</span><span class="n">DFLT_N_FREQ</span><span class="p">,</span>
+</span><span id="line-306">    <span class="n">freqs_weighting</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">,</span>
+</span><span id="line-307">    <span class="n">non_empty_bucket</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="line-308">    <span class="n">reverse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="line-309"><span class="p">):</span>
+</span><span id="line-310"><span class="w">    </span><span class="sd">"""</span>
+</span><span id="line-311"><span class="sd">    Uses make_buckets and make_band_matrix to make a band-based projection matrix</span>
+</span><span id="line-312">
+</span><span id="line-313"><span class="sd">    :param n_buckets: final number of buckets</span>
+</span><span id="line-314"><span class="sd">    :param freqs_weighting: any function assigning a non-negative value to each</span>
+</span><span id="line-315"><span class="sd">                            element in the freq_range</span>
+</span><span id="line-316"><span class="sd">                            If given a list, the function will be assumed</span>
+</span><span id="line-317"><span class="sd">                            to be the one to one mapping the frequencies to the value in the list</span>
+</span><span id="line-318">
+</span><span id="line-319"><span class="sd">    :param n_freq: the number of column of the matrix</span>
+</span><span id="line-320"><span class="sd">    :param non_empty_bucket: if set to true, all buckets will have at least one element</span>
+</span><span id="line-321"><span class="sd">    :param reverse: if set to true, will start aggregating higher frequencies instead</span>
+</span><span id="line-322"><span class="sd">    :return: a len(buckets) by n_freq matrix</span>
+</span><span id="line-323">
+</span><span id="line-324"><span class="sd">    &gt;&gt;&gt; make_band_proj_matrix(n_buckets=3, n_freq=10)</span>
+</span><span id="line-325"><span class="sd">    array([[0.14285714, 0.14285714, 0.14285714, 0.14285714, 0.14285714,</span>
+</span><span id="line-326"><span class="sd">            0.14285714, 0.14285714, 0.        , 0.        , 0.        ],</span>
+</span><span id="line-327"><span class="sd">           [0.        , 0.        , 0.        , 0.        , 0.        ,</span>
+</span><span id="line-328"><span class="sd">            0.        , 0.        , 0.33333333, 0.33333333, 0.33333333]])</span>
+</span><span id="line-329">
+</span><span id="line-330"><span class="sd">    """</span>
+</span><span id="line-331">    <span class="n">buckets</span> <span class="o">=</span> <span class="n">make_buckets</span><span class="p">(</span>
+</span><span id="line-332">        <span class="n">n_buckets</span><span class="p">,</span> <span class="n">freqs_weighting</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">),</span> <span class="n">non_empty_bucket</span><span class="p">,</span> <span class="n">reverse</span>
+</span><span id="line-333">    <span class="p">)</span>
+</span><span id="line-334">    <span class="k">return</span> <span class="n">make_band_matrix</span><span class="p">(</span><span class="n">buckets</span><span class="p">,</span> <span class="n">n_freq</span><span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -533,7 +541,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=22607128"></script>
+    <script src="../../_static/documentation_options.js?v=8618f531"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

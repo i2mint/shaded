@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 19:10 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/a78f085145e8c9c27a2b8785d7ec7933a6f87dcf"><code>a78f085</code></a> on branch <code>master</code>, for **shaded 0.1.8** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-28 06:12 UTC** from commit <a href="https://github.com/i2mint/shaded/commit/ce392302b0375bd19bbc64f38835039ff88cbb68"><code>ce39230</code></a> on branch <code>master</code>, for **shaded 0.1.9** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.8) is behind the latest release on PyPI (0.1.9): `pip install shaded` gives newer code than these docs describe.
+- The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install shaded` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/shaded/commit/a78f085145e8c9c27a2b8785d7ec7933a6f87dcf"><code>a78f085145e8c9c27a2b8785d7ec7933a6f87dcf</code></a> |
+| Commit | <a href="https://github.com/i2mint/shaded/commit/ce392302b0375bd19bbc64f38835039ff88cbb68"><code>ce392302b0375bd19bbc64f38835039ff88cbb68</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/shaded</code> |
-| Run | <a href="https://github.com/i2mint/shaded/actions/runs/51415002881">51415002881</a> |
+| Run | <a href="https://github.com/i2mint/shaded/actions/runs/52237188344">52237188344</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>a78f085145e8c9c27a2b8785d7ec7933a6f87dcf</code> (in the history of the built commit) |
+| Event commit | <code>ce392302b0375bd19bbc64f38835039ff88cbb68</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.32 |
+| epythet | 0.2.36 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/shaded/0.1.9/">0.1.9</a>, newer than the documented version (0.1.8).
+Latest release: <a href="https://pypi.org/project/shaded/0.1.10/">0.1.10</a>, newer than the documented version (0.1.9).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/shaded && cd shaded
-git checkout a78f085145e8c9c27a2b8785d7ec7933a6f87dcf
-pip install "epythet==0.2.32"
+git checkout ce392302b0375bd19bbc64f38835039ff88cbb68
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
